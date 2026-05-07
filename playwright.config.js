@@ -1,12 +1,16 @@
 // @ts-check
-const { defineConfig, devices } = require("@playwright/test");
+const { defineConfig, devices } = require('@playwright/test');
+
 const { defineBddConfig } = require('playwright-bdd');
 
 const testDir = defineBddConfig({
-  features: './tests/features/*.feature',
-  steps: ['./tests/steps/*.js', './tests/fixture.js'],
-  importTestFrom: './tests/fixture.js'
-})
+
+    features: './tests/features/*.feature',
+
+    steps: ['./tests/steps/*.js', './tests/fixture.js'],
+
+    importTestFrom: './tests/fixture.js'
+});
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -18,7 +22,7 @@ const testDir = defineBddConfig({
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
-export default defineConfig({
+ module.exports = defineConfig({
   testDir,
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -33,10 +37,14 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
+    headless: false,
     // baseURL: 'http://localhost:3000',
-
+    storageState: 'tests/auth/authData.json',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+
+    video: 'retain-on-failure'
   },
 
   /* Configure projects for major browsers */
