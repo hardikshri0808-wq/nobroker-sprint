@@ -2,7 +2,12 @@
   "name": "playwright-spring-project",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -10,7 +15,6 @@
   "devDependencies": {
     "@cucumber/cucumber": "^12.8.2",
     "@playwright/test": "^1.59.1",
-    "@types/node": "^25.6.0",
-    "playwright-bdd": "^8.5.0"
+    "@types/node": "^25.6.0"
   }
 }
