@@ -1,16 +1,6 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
 
-const { defineBddConfig } = require('playwright-bdd');
-
-const testDir = defineBddConfig({
-
-    features: './tests/features/*.feature',
-
-    steps: ['./tests/steps/*.js', './tests/fixture.js'],
-
-    importTestFrom: './tests/fixture.js'
-});
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -23,7 +13,7 @@ const testDir = defineBddConfig({
  * @see https://playwright.dev/docs/test-configuration
  */
  module.exports = defineConfig({
-  testDir,
+  testDir : '../test',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -54,15 +44,15 @@ const testDir = defineBddConfig({
       use: { ...devices['Desktop Chrome'] },
     },
 
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
 
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
 
     /* Test against mobile viewports. */
     // {

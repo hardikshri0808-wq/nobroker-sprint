@@ -129,23 +129,23 @@ class rentalAgreement {
         await this.refundableDepositAmount.fill(amount);
     }
 
-    async selectStampPaper(stampAmount) {
+    async selectStampPaper() {
 
         await this.selectStampPaperAmountDropdown.click();
     }
 
-    async selectAgreementDuration(duration) {
+    async selectAgreementDuration() {
 
         await this.agreementDurationDropdown.click();
     }
 
-    async selectDate(date) {
+    async selectDate() {
         await this.agreementStartDateTextFeild.click();
         await this.nextMonthButton.click();
         await this.dateSelect.click();
     }
 
-    async selectIAmRole(role) {
+    async selectIAmRole() {
         await this.IamRoleDropdown.click();
     }
 

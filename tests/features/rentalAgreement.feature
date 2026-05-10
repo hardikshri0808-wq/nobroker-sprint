@@ -1,3 +1,4 @@
+@Rental
 Feature: Rental Agreement
   Scenario Outline: USER CREATES CREATE RENTAL AGREEMENT WITH VALID DETAILS
 

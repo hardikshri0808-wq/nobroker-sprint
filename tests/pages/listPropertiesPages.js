@@ -23,78 +23,78 @@ class BuilderProject {
         this.scrollForFloorMap = page.locator('//*[@id="BuilderFloorPlan"]/div[1]/button[1]');
     }
 
-    async newBuilderProject(){
+    async newBuilderProject() {
         await this.newBuilderProjectButton.scrollIntoViewIfNeeded();
         await this.newBuilderProjectButton.click();
     }
 
-    async selectDreamCity(){
+    async selectDreamCity() {
         await this.chooseDreamCity.click();
     }
 
-    async selectLocationTextField(location){
+    async selectLocationTextField(location) {
         await this.locationTextField.fill(location);
     }
 
-    async selectPossession(){
+    async selectPossession() {
         await this.possession.click();
     }
 
-    async selectSearchButton(){
+    async selectSearchButton() {
         await this.searchButton.click();
     }
 
-    async cancelNavigation(){
+    async cancelNavigation() {
         await this.cancelButton.click();
     }
 
-    async newLaunchPropertiesList(){
+    async newLaunchPropertiesList() {
         await this.newLaunchProperties.click();
     }
 
-    async downloadBrochure(){
+    async downloadBrochure() {
         await this.downloadBrochureDiv.click();
     }
 
-    async showInterest(){
+    async showInterest() {
         await this.showInterestDiv.click();
     }
 
-    async contactBuilder(){
+    async contactBuilder() {
         await this.contactBuilderDiv.click();
     }
 
-    async firstFloorPlanOfList(){
+    async firstFloorPlanOfList() {
         await this.viewallAmenitiesButton.scrollIntoViewIfNeeded();
         await this.FloorPlan.click();
     }
 
-    async backNavigationClick(){
+    async backNavigationClick() {
         await this.backNavigation.click();
     }
 
-    async viewallAmenitiesSpan(){
+    async viewallAmenitiesSpan() {
         await this.viewallAmenitiesButton.click();
     }
 
-    async viewAboutProjectSpan(){
+    async viewAboutProjectSpan() {
         await this.viewAboutProjectButton.click();
     }
 
-    async viewDetailedComparisonDiv(){
+    async viewDetailedComparisonDiv() {
         await this.viewDetailedComparison.scrollIntoViewIfNeeded();
         await this.viewDetailedComparison.click();
     }
 
-    async likeForComparison(){
+    async likeForComparison() {
         await this.likeForComparisonSpan.click();
     }
 
-    async addForComparison(){
+    async addForComparison() {
         await this.addForComparisonSpan.click();
     }
 
-    async sendConparisonReport(){
+    async sendConparisonReport() {
         await this.sendConparisonReportButton.click();
     }
 }

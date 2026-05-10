@@ -5,9 +5,36 @@ const { BuilderProject } = require('../pages/listPropertiesPages');
 let browser, context, page;
 let builderProjectPage;
 
+const selectedBrowser = 'chromium';
+
 BeforeAll(async () => {
-    browser = await chromium.launch();
-})
+
+    if (selectedBrowser === 'firefox') {
+
+        browser = await firefox.launch({
+
+            headless: false
+        });
+
+    }
+
+    else if (selectedBrowser === 'webkit') {
+
+        browser = await webkit.launch({
+
+            headless: false
+        });
+
+    }
+
+    else {
+
+        browser = await chromium.launch({
+
+            headless: false
+        });
+    }
+});
 
 Before(async () => {
     context = await browser.newContext({
@@ -84,7 +111,7 @@ Given('click on view all about builder company', async function () {
 
 Given('click on view detailed comparison', async function () {
     const [newPage] = await Promise.all([context.waitForEvent('page')
-        ,builderProjectPage.viewDetailedComparisonDiv()])
+        , builderProjectPage.viewDetailedComparisonDiv()])
     page = newPage;
     builderProjectPage = new BuilderProject(page);
 })

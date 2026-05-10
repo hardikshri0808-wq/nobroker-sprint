@@ -1,16 +1,41 @@
-const {rentalAgreement} = require('../pages/rentalAgreementPage');
+const { rentalAgreement } = require('../pages/rentalAgreementPage');
 const { Given, When, Then, BeforeAll, AfterAll, Before, After, setDefaultTimeout } = require('@cucumber/cucumber');
-const { expect, chromium } = require("@playwright/test");
-const path = require('path');
+const { chromium, firefox, webkit } = require('playwright');
 
 let rental;
-
-let loginpg, browser, context, page;
+let browser, context, page;
 setDefaultTimeout(60000);
 
+const selectedBrowser = 'chromium';
+
 BeforeAll(async () => {
-    browser = await chromium.launch();
-})
+
+    if (selectedBrowser === 'firefox') {
+
+        browser = await firefox.launch({
+
+            headless: false
+        });
+
+    }
+
+    else if (selectedBrowser === 'webkit') {
+
+        browser = await webkit.launch({
+
+            headless: false
+        });
+
+    }
+
+    else {
+
+        browser = await chromium.launch({
+
+            headless: false
+        });
+    }
+});
 
 Before(async () => {
     context = await browser.newContext({
@@ -19,7 +44,7 @@ Before(async () => {
     page = await context.newPage();
 })
 
-AfterAll(async () =>{
+AfterAll(async () => {
     await page.close();
     await context.close();
     await browser.close();
@@ -61,7 +86,7 @@ Given('upload document with pdf\\/docx format only {string}', async function (fi
     await rental.uploadDocument(filePath);
 });
 
-Given('click cancel for caution popup', async function() {
+Given('click cancel for caution popup', async function () {
     await rental.cautionCancelButton();
 })
 
@@ -217,7 +242,7 @@ When('click on Make Payment', async function () {
 
 Given('screenshot payment page', async function () {
 
-    await rental.page.screenshot({path: 'screenshots/payment-page.png'});
+    await rental.page.screenshot({ path: 'screenshots/payment-page.png' });
 });
 
 Then('redirected to payment page', async function () {
