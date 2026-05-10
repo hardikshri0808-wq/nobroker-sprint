@@ -6,7 +6,11 @@
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "rentalDebug": "cross-env PWDEBUG=1 cucumber-js tests/features/rentalAgreement.feature --require tests/steps/rentalAgreementSteps.js",
+    "rental": "cucumber-js tests/features/rentalAgreement.feature --require tests/steps/rentalAgreementSteps.js",
+    "builderDebug": "cross-env PWDEBUG=1 cucumber-js tests/features/listedProperties.feature --require tests/steps/listPropertiesSteps.js",
+    "builder": "cucumber-js tests/features/listedProperties.feature --require tests/steps/listPropertiesSteps.js"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +19,7 @@
   "devDependencies": {
     "@cucumber/cucumber": "^12.8.2",
     "@playwright/test": "^1.59.1",
-    "@types/node": "^25.6.0"
+    "@types/node": "^25.6.0",
+    "cross-env": "^10.1.0"
   }
 }
