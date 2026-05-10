@@ -8,3 +8,6 @@ node_modules/
 /playwright/.auth/
 /screenshots/
 upload-files/
+/playwright.config.js
+/package.json
+/package-lock.json
