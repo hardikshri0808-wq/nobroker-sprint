@@ -1,27 +1,32 @@
-Feature: Properties Navigation
-    Scenario Outline: USER SHOULD BE ABLE TO CHECK LISTED PROPERTIES AND ACCESS PROJECT DETAILS SUCCESSFULLY
-    
-        Given navigate to web "https://www.nobroker.in/"
-        And click on New Builder Project
-        And select Dream City 
-        And select location "<location>" 
-        And select possession "<possession>"
-        And click on Seach
-        And click on first property of new launches
-        And click on show interest
-        And click on Download Brochure
-        And click on Contant Builder
-        And click on first floor map
-        And click on cancel navigation
-        And click on view all amenities
-        And click on view all about builder company
-        And click on view detailed comparison
-        And click on one property to like 
-        And click on add property to compare
-        And click on send detailed comparison report
-        And take Screenshot of the end page
-        Then comparison report should be visible
+@builderProject
+Feature: Builder Project Exploration
+
+    Background:
+        Given user launches NoBroker application
+
+    Scenario Outline: USER SHOULD BE ABLE TO EXPLORE BUILDER PROJECT DETAILS SUCCESSFULLY
+
+        Given user navigates to builder projects section
+        And user searches builder projects using "<location>" and "<possession>"
+
+        When user opens a builder project
+        Then user should be able to view builder project details
+
+        When user expresses interest in the project
+        Then user should be able to access project brochure
+
+        When user requests builder contact information
+        Then builder contact details should be accessible
+
+        When user explores project floor plans
+        Then floor plan details should be visible
+
+        When user explores project amenities and builder information
+        Then project amenities and builder details should be visible
+
+        When user compares builder projects
+        Then comparison report should be generated successfully
 
     Examples:
-        | location                          | possession        |
-        | Eco Nirvana Devanahalli, Bengaluru, Karnataka 562110 | Ready to Move    |
+        | location | possession |
+        | Eco Nirvana Devanahalli, Bengaluru, Karnataka 562110 | Ready to Move |
