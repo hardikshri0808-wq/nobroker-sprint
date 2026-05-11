@@ -36,7 +36,11 @@ class rentalAgreement {
 
         this.nextMonthButton = page.locator('//button[text()="Next month"]');
 
+        this.previousMonthButton = page.locator('//button[text()="Previous Month"]');
+
         this.dateSelect = page.locator('//div[@role="listbox"]/div[2]/div[1]');
+
+        this.monthName = page.locator('//div[@class="react-datepicker__current-month"]');
 
         this.IamRoleDropdown = page.locator('//div[text()="Owner"]');
 
@@ -139,10 +143,30 @@ class rentalAgreement {
         await this.agreementDurationDropdown.click();
     }
 
-    async selectDate() {
+    async selectDate(targetMonthYear, dateValue) {
+        const months = {January: 0,February: 1,March: 2,April: 3,May: 4,June: 5,July: 6,August: 7,September: 8,October: 9,November: 10,December: 11};
         await this.agreementStartDateTextFeild.click();
-        await this.nextMonthButton.click();
-        await this.dateSelect.click();
+        
+        const [targetMonthName, targetYear] = targetMonthYear.split(' ');
+        const targetMonth = months[targetMonthName];
+        
+        while (true) {
+
+            const currentMonthText = (await this.monthName.textContent()).trim();
+            const [currentMonthName, currentYear] = currentMonthText.split(' ');
+            const currentMonth =months[currentMonthName];
+            
+            if (currentMonth === targetMonth && currentYear == targetYear) {break;}
+
+            if (currentYear < targetYear || (currentYear == targetYear && currentMonth < targetMonth)) {
+                await this.nextMonthButton.click();
+            } 
+            
+            else {
+                await this.previousMonthButton.click();
+            }
+        }
+        await this.page.locator(`//div[@aria-label="day-${dateValue}" and text()="${dateValue}"]`).click();
     }
 
     async selectIAmRole() {

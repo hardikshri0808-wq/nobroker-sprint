@@ -67,9 +67,12 @@ When('user enters rental agreement details', async function () {
     await expect(rental.refundableDepositAmount).toHaveValue('10000');
     await rental.selectStampPaper();
     await rental.selectAgreementDuration();
-    await rental.selectDate();
-    await rental.selectIAmRole();
 });
+
+When('user enters start date {string} {string}', async function (monthName,dateValue) {
+    await rental.selectDate(monthName,dateValue);
+    await rental.selectIAmRole();
+})
 
 Then('rental agreement details should be saved successfully', async function () {
     await expect(rental.saveAndContinueButton).toBeEnabled();
