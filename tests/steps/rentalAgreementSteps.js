@@ -144,3 +144,69 @@ When('user selects net banking payment method using {string}', async function (b
 Then('user should be redirected to payment page', async function () {
     await expect(page).toHaveURL(/checkout/);
 });
+
+
+Given('user opens delivery address form', async function () {
+
+    await rental.selectAddAddressButton();
+    await expect(rental.fullNameLabel).toBeVisible();
+});
+
+
+When('user enters invalid full name {string}', async function (name) {
+
+    await rental.enterFullName(name);
+    await rental.page.keyboard.press('Tab');
+});
+
+Then('full name validation message should be visible', async function () {
+
+    await expect(rental.invalidFullNameValidation).toBeVisible();
+});
+
+When('user enters invalid email {string}', async function (email) {
+
+    await rental.enterEmail(email);
+    await rental.page.keyboard.press('Tab');
+});
+
+Then('invalid email validation message should be visible', async function () {
+
+    await expect(rental.invalidEmailValidation).toBeVisible();
+});
+
+
+When('user enters invalid phone number {string}', async function (phone) {
+
+    await rental.enterPhone(phone);
+    await rental.page.keyboard.press('Tab');
+});
+
+Then('invalid phone validation message should be visible', async function () {
+
+    await expect(rental.invalidPhoneValidation).toBeVisible();
+});
+
+
+When('user leaves delivery address empty', async function () {
+
+    await rental.enterDeliveryAddress('');
+    await rental.clickSaveAddressButton();
+});
+
+Then('delivery address validation message should be visible', async function () {
+
+    await expect(rental.requiredFieldValidationForDelivery).toBeVisible();
+});
+
+
+When('user leaves pin code empty', async function () {
+
+    await rental.enterPinCode('');
+    await rental.clickSaveAddressButton();
+});
+
+Then('pin code validation message should be visible', async function () {
+
+    await expect(rental.requiredFieldValidationForDelivery).toBeVisible();
+});

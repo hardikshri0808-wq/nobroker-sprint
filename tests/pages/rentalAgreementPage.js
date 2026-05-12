@@ -91,6 +91,17 @@ class rentalAgreement {
         this.continueButton = page.locator('//button[text()="Continue"]');
 
         this.finalMakePaymentButton = page.locator('//button[text()="Make Payment"]');
+        
+        this.invalidFullNameValidation = page.locator('//p[contains(text(),"Only letters")]');
+
+        this.invalidEmailValidation = page.locator('//p[text()="Please Enter Valid Email"]');
+
+        this.invalidPhoneValidation = page.locator('//p[text()="Please Enter Valid Phone Number"]');
+
+        this.requiredFieldValidationForDelivery = page.locator('(//p[text()="This field is required."])[1]');
+
+
+        this.fullNameLabel = page.locator('//label[@id="Full Name"]');
     }
 
     async launchUrl(url) {
