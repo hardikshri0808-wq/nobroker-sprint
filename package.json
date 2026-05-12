@@ -2,7 +2,11 @@
   "name": "playwright-spring-project",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "rentreceipt": "cucumber-js tests/features/rentreceipt.feature --require tests/steps/receiptrent.js",
+    "helpcenter": "cucumber-js tests/features/helpcenter.feature --require tests/steps/helpcenter.js",
+    "blog": "cucumber-js tests/features/blog.feature --require tests/steps/blog.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

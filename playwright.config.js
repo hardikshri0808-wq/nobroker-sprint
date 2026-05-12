@@ -5,11 +5,11 @@ const { defineBddConfig } = require('playwright-bdd');
 
 const testDir = defineBddConfig({
 
-    features: './tests/features/*.feature',
+  features: './tests/features/*.feature',
 
-    steps: ['./tests/steps/*.js', './tests/fixture.js'],
+  steps: ['./tests/steps/*.js', './tests/fixture.js'],
 
-    importTestFrom: './tests/fixture.js'
+  importTestFrom: './tests/fixture.js'
 });
 /**
  * Read environment variables from file.
@@ -22,7 +22,7 @@ const testDir = defineBddConfig({
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
- module.exports = defineConfig({
+module.exports = defineConfig({
   testDir,
   /* Run tests in files in parallel */
   fullyParallel: true,
