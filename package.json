@@ -11,6 +11,13 @@
     "test:regression": "npx cucumber-js --tags \"@regression\"",
     "report": "node generate-report.js",
     "test:report": "npx cucumber-js && npm run report"
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "rentalDebug": "cross-env PWDEBUG=1 cucumber-js tests/features/rentalAgreement.feature --require tests/steps/rentalAgreementSteps.js",
+    "rental": "cucumber-js tests/features/rentalAgreement.feature --require tests/steps/rentalAgreementSteps.js",
+    "builderDebug": "cross-env PWDEBUG=1 cucumber-js tests/features/listedProperties.feature --require tests/steps/listPropertiesSteps.js",
+    "builder": "cucumber-js tests/features/listedProperties.feature --require tests/steps/listPropertiesSteps.js"
   },
   "keywords": [],
   "author": "",
@@ -22,5 +29,6 @@
     "@types/node": "^25.6.0",
     "cucumber-html-reporter": "^7.2.0",
     "playwright-bdd": "^8.5.0"
+    "cross-env": "^10.1.0"
   }
 }
