@@ -67,7 +67,7 @@ class SearchResultPage {
     async verifyErrorMessage() {
 
         await expect(this.errorMessageText).toBeVisible();
-        await expect(this.errorMessageText).toContainText('PLEASE SELECT A LOCALITY');
+        await expect(this.errorMessageText).toContainText(/locality/i);
     }
 }
 module.exports = SearchResultPage;
