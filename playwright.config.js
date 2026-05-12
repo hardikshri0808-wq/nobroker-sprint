@@ -41,10 +41,10 @@ const testDir = defineBddConfig({
     // baseURL: 'http://localhost:3000',
     storageState: 'tests/auth/authData.json',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'off',
     screenshot: 'only-on-failure',
 
-    video: 'retain-on-failure'
+    video: 'on',
   },
 
   /* Configure projects for major browsers */

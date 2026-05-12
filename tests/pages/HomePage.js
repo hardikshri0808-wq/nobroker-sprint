@@ -17,6 +17,12 @@ class HomePage {
 
         this.BHKFilter = page.getByText("BHK Type");
 
+        //OPEN MENU LOCATOR
+        this.menuLocator = page.getByText('Menu');
+
+        //Open Post Your Property menu
+        this.postYourPropertyButton = page.getByText('Post Your Property');
+
     }
 
 
@@ -25,6 +31,7 @@ class HomePage {
     async openApplication() {
         // Navigate to NoBroker website
         await this.page.goto("https://www.nobroker.in/");
+        // await this.page.waitForLoadState();
     }
 
 
@@ -52,7 +59,7 @@ class HomePage {
         await this.searchBox.fill(location);
 
         // Wait for autosuggestion dropdown
-        await this.page.waitForTimeout(2000);
+        await this.locationSuggestion.waitFor();
 
         // Click first suggestion
         await this.locationSuggestion.click();
@@ -72,8 +79,28 @@ class HomePage {
     async clickSearch() {
 
         // Click Search button
-        await this.searchBtn.click();
+        await Promise.all([
+            this.page.waitForLoadState('domcontentloaded'),
+            this.searchBtn.click()
+        ]);
     }
+
+    async openMenu() {
+
+        await this.menuLocator.click();
+    }   
+
+    async clickPostYourProperty() {
+        await Promise.all([
+            this.page.waitForURL(/list-your-property/, { timeout: 15000 }),
+            this.postYourPropertyButton.first().click()
+        ]);
+        // Wait for the page to settle (busy overlay may appear briefly)
+        await this.page.waitForLoadState('domcontentloaded');
+    }   
+    
+
+    
 }
 
 module.exports = HomePage;
