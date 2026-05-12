@@ -3,9 +3,21 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "rentreceipt": "cucumber-js tests/features/rentreceipt.feature --require tests/steps/receiptrent.js",
-    "helpcenter": "cucumber-js tests/features/helpcenter.feature --require tests/steps/helpcenter.js",
-    "blog": "cucumber-js tests/features/blog.feature --require tests/steps/blog.js"
+    "test": "npx cucumber-js",
+    "test:packers": "npx cucumber-js tests/features/PackersAndMovers.feature",
+    "test:cleaning": "npx cucumber-js tests/features/HouseCleaning.feature",
+    "test:e2e": "npx cucumber-js --tags \"@e2e\"",
+    "test:smoke": "npx cucumber-js --tags \"@smoke\"",
+    "test:regression": "npx cucumber-js --tags \"@regression\"",
+    "report": "node generate-report.js",
+    "test:report": "npx cucumber-js && npm run report"
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "rentalDebug": "cross-env PWDEBUG=1 cucumber-js tests/features/rentalAgreement.feature --require tests/steps/rentalAgreementSteps.js",
+    "rental": "cucumber-js tests/features/rentalAgreement.feature --require tests/steps/rentalAgreementSteps.js",
+    "builderDebug": "cross-env PWDEBUG=1 cucumber-js tests/features/listedProperties.feature --require tests/steps/listPropertiesSteps.js",
+    "builder": "cucumber-js tests/features/listedProperties.feature --require tests/steps/listPropertiesSteps.js"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +27,8 @@
     "@cucumber/cucumber": "^12.8.2",
     "@playwright/test": "^1.59.1",
     "@types/node": "^25.6.0",
+    "cucumber-html-reporter": "^7.2.0",
     "playwright-bdd": "^8.5.0"
+    "cross-env": "^10.1.0"
   }
 }

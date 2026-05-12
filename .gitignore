@@ -6,6 +6,8 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-/plawright.config.js
+/playwright.config.js
 /cucumber.json
-
+screenshots/
+upload-files/
+cucumber.json
