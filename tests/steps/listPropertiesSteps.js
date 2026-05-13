@@ -1,40 +1,15 @@
-const {Given,When,Then,BeforeAll,AfterAll,Before,setDefaultTimeout}=require('@cucumber/cucumber');
+const {Given,When,Then,setDefaultTimeout}=require('@cucumber/cucumber');
 const { expect } =require('@playwright/test');
-const {chromium,firefox,webkit} = require('playwright');
 const {BuilderProject} = require('../pages/listPropertiesPages');
-let browser, context, page;
 let builderProjectPage;
-const selectedBrowser = 'chromium';
 setDefaultTimeout(60000);
-
-
-BeforeAll(async () => {
-    if (selectedBrowser === 'firefox') {
-        browser = await firefox.launch({headless: false});
-    } else if (selectedBrowser === 'webkit') {
-        browser = await webkit.launch({headless: false});
-    } else {
-        browser = await chromium.launch({headless: false});
-    }
-});
-
-Before(async () => {
-    context = await browser.newContext({storageState: 'tests/auth/authData.json'});
-    page = await context.newPage();
-    builderProjectPage =new BuilderProject(page);
-});
-
-AfterAll(async () => {
-    await page.close();
-    await context.close();
-    await browser.close();
-});
 
 Given('user launches NoBroker application',
     async function () {
-        await page.goto('https://www.nobroker.in/');
-        await page.waitForLoadState();
-        await expect(page).toHaveURL('https://www.nobroker.in/');
+        builderProjectPage = new BuilderProject(this.page);
+        await this.page.goto('https://www.nobroker.in/');
+        await this.page.waitForLoadState();
+        await expect(this.page).toHaveURL('https://www.nobroker.in/');
     });
 
 Given('user navigates to builder projects section',

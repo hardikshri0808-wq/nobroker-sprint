@@ -24,4 +24,3 @@ Feature: Packers and Movers flow
     When user navigates to Packers and Movers
     And user enters city as "Bangalore"
     Then the Packers and Movers form should be visible
-     

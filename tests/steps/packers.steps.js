@@ -33,8 +33,10 @@ When('user selects a time slot', async function () {
 
 Then('user should get the quote', async function () {
     const quote = await packersPage.getQuote();
+    const expQuote = await packersPage.ExpectedQuote()
     expect(quote).toBeTruthy();
-    expect(quote).toMatch(/\d+/);
+    expect(quote).toContain(expQuote);
+    
 });
 
 Then('the Packers and Movers form should be visible', async function () {

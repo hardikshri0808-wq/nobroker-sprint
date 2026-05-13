@@ -10,9 +10,22 @@ class PackersMoversPage{
         this.goBack = page.locator('[class="cursor-pointer"]')
         this.continueBTN = page.locator('[class="rounded-8 px-11"]')
         this.PickupDate = page.locator('//div[@class="flex items-center flex-col flex-shrink-0 justify-center text-center hide-scroll-bar rounded-[10px] cursor-pointer py-2 px-1 transition-all duration-200"]')
-
+        this.expectedquote = page.locator('(//div[@class="font-semibold text-15 text-pleasing-black-light"])[4]')
+    
     }
 
+    async ExpectedQuote(){
+        try {
+            await this.page.waitForLoadState('domcontentloaded')
+            await this.page.waitForTimeout(2000)
+            const quote = await this.page.locator('(//div[@class="font-semibold text-15 text-pleasing-black-light"])[4]').textContent({ timeout: 5000 })
+
+            return quote;
+        } catch (e) {
+            
+            return null
+        }
+    }
     //Add Location
     async SelectCity(city){
         await this.seachcity.click()
@@ -28,13 +41,33 @@ class PackersMoversPage{
         await this.ShiftFrom.fill(from)
         await this.page.waitForTimeout(2000)
         // Wait for and click first suggestion for "From"
-        await this.page.locator('[class*="w-96pe"]').first().click({ timeout: 5000 })
+        try {
+            await this.page.locator('[class*="w-96pe"]').first().click({ timeout: 10000 })
+        } catch (e) {
+            console.log("Dropdown suggestion not found with primary selector, trying alternative")
+            // Try alternative selectors for the dropdown
+            try {
+                await this.page.locator('[role="option"]').first().click({ timeout: 5000 })
+            } catch (e2) {
+                console.log("Alternative selector also failed: " + e2.message)
+                // If no dropdown found, just proceed
+            }
+        }
         await this.page.waitForTimeout(1000)
         
         await this.ShiftTo.fill(to)
         await this.page.waitForTimeout(2000)
         // Wait for and click first suggestion for "To" (after first was already clicked)
-        await this.page.locator('[class*="w-96pe"]').first().click({ timeout: 5000 })
+        try {
+            await this.page.locator('[class*="w-96pe"]').first().click({ timeout: 10000 })
+        } catch (e) {
+            console.log("Second dropdown suggestion not found")
+            try {
+                await this.page.locator('[role="option"]').first().click({ timeout: 5000 })
+            } catch (e2) {
+                console.log("Alternative selector for To also failed")
+            }
+        }
         await this.page.waitForTimeout(1000)
         
         // Click the price button

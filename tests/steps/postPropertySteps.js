@@ -2,12 +2,8 @@ const {
     Given,
     When,
     Then,
-    Before,
-    After,
     setDefaultTimeout
 } = require('@cucumber/cucumber');
-
-const { launchBrowser } = require('../utils/browserUtils');
 
 const { expect } = require('@playwright/test');
 setDefaultTimeout(60000);
@@ -20,11 +16,6 @@ const ResaleDetailsPage = require('../pages/post/resaleDetailsPage');
 const AmenitiesPage = require('../pages/post/amentiesPage');
 const InfoPage = require('../pages/post/infoPage');
 
-
-let browser;
-let context;
-let page;
-
 let homePage;
 let postPropertyPage;
 let propertyDetailsPage;
@@ -34,36 +25,16 @@ let amenitiesPage;
 let infoPage;
 
 
-Before(async function () {
-
-    const browserName = process.env.BROWSER || 'chromium';
-    
-    browser = await launchBrowser(browserName);
-
-    context = await browser.newContext({
-        storageState: 'tests/auth/authData.json'
-    });
-
-
-    page = await context.newPage();
-
-    homePage = new HomePage(page);
-    postPropertyPage = new PostPropertyPage(page);
-    propertyDetailsPage = new PropertyDetailsPage(page);
-    localityDetailsPage = new LocalityDetailsPage(page);
-    resaleDetailsPage = new ResaleDetailsPage(page);
-    amenitiesPage = new AmenitiesPage(page);
-    infoPage = new InfoPage(page);
-});
-
-After(async function () {
-    await browser.close();
-});
-
-
 //  HOME PAGE 
 
 Given('user opens NoBroker post property application', async function () {
+    homePage = new HomePage(this.page);
+    postPropertyPage = new PostPropertyPage(this.page);
+    propertyDetailsPage = new PropertyDetailsPage(this.page);
+    localityDetailsPage = new LocalityDetailsPage(this.page);
+    resaleDetailsPage = new ResaleDetailsPage(this.page);
+    amenitiesPage = new AmenitiesPage(this.page);
+    infoPage = new InfoPage(this.page);
 
     await homePage.openApplication();
 });

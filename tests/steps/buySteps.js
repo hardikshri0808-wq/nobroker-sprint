@@ -1,8 +1,5 @@
 // Import cucumber methods
-const { Given, When, Then, Before, After, setDefaultTimeout } = require('@cucumber/cucumber');
-
-// Import chromium browser from playwright
-const { launchBrowser } = require('../utils/browserUtils');
+const { Given, When, Then, setDefaultTimeout } = require('@cucumber/cucumber');
 
 // Import assertion library
 const { expect } = require('@playwright/test');
@@ -12,39 +9,11 @@ const HomePage = require('../pages/homePage');
 const SearchResultPage = require('../pages/buy/searchResultPage');
 const PropertyDetailsPage = require('../pages/buy/propertyDetailsPage');
 setDefaultTimeout(60000);
-let browser;
-let page;
+
 let homePage;
 let searchResultPage;
 let propertyDetailsPage;
 let newTab;
-
-// Runs before every scenario
-Before(async function () {
-
-    // Launch browser
-    const browserName = process.env.BROWSER || 'chromium';
-
-    browser = await launchBrowser(browserName);
-
-    // Open new page
-    const context = await browser.newContext({
-        storageState: 'tests/auth/authData.json'
-    });
-
-    page = await context.newPage();
-
-    // Create object of HomePage class
-    homePage = new HomePage(page);
-});
-
-
-// Runs after every scenario
-After(async function () {
-
-    // Close browser
-    await browser.close();
-});
 
 
 // Open NoBroker website

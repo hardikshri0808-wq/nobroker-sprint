@@ -1,37 +1,11 @@
 const {Blog} = require('../pages/BlogPage');
-const {Given,When,Then,BeforeAll,AfterAll,Before,After,setDefaultTimeout}=require('@cucumber/cucumber');
-const {expect, chromium}=require("@playwright/test");
-const fs = require('fs');
-const path = require('path');
+const {Given,When,Then,setDefaultTimeout}=require('@cucumber/cucumber');
+const {expect}=require("@playwright/test");
 
-setDefaultTimeout(60 * 1000);
-
-BeforeAll(async function(){
-    global.browser=await chromium.launch({headless:false});
-});
-
-AfterAll(async function(){
-    await global.browser.close();
-}); 
-
-Before(async function(){
-    this.context=await global.browser.newContext();
-    this.page=await this.context.newPage();
-    this.blog=new Blog(this.page);
-});
-
-After(async function(scenario){
-    const screenshotDir = path.join(__dirname, '..', 'screenshots');
-    fs.mkdirSync(screenshotDir, { recursive: true });
-    const scenarioName = scenario?.pickle?.name || 'blog_scenario';
-    const safeName = scenarioName.replace(/[^a-zA-Z0-9-_]/g, '_').slice(0, 180);
-    const screenshotPath = path.join(screenshotDir, `${safeName}-${Date.now()}.png`);
-    await this.page.screenshot({ path: screenshotPath, fullPage: true });
-    await this.page.close();
-    await this.context.close();
-}); 
+setDefaultTimeout(60 * 1000); 
 
 Given('user opens the nobroker website', async function() {
+    this.blog=new Blog(this.page);
     await this.blog.loadhomepage();
 });
 

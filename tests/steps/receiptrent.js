@@ -1,40 +1,12 @@
 const {ReceiptRent} = require('../pages/ReceiptRentPage')
-const {Given,When,Then,BeforeAll,AfterAll,Before,After,setDefaultTimeout}=require('@cucumber/cucumber');
-const {expect, chromium}=require("@playwright/test"); 
+const {Given,When,Then,setDefaultTimeout}=require('@cucumber/cucumber');
+const {expect}=require("@playwright/test"); 
 const rentReceiptData = require('../testdata/rentreceiptdata.json');
-const fs = require('fs');
-const path = require('path');
 
 setDefaultTimeout(60 * 1000);
 
-BeforeAll(async function(){
-    global.browser=await chromium.launch({headless:false});
-});
-
-AfterAll(async function(){
-    await global.browser.close();
-});
-
-Before(async function(){
-    this.context=await global.browser.newContext({
-         acceptDownloads: true
-    });
-    this.page=await this.context.newPage();
-    this.receiptrent=new ReceiptRent(this.page);
-});
-
-After(async function(scenario){
-    const screenshotDir = path.join(__dirname, '..', 'screenshots');
-    fs.mkdirSync(screenshotDir, { recursive: true });
-    const scenarioName = scenario?.pickle?.name || 'rent_receipt_scenario';
-    const safeName = scenarioName.replace(/[^a-zA-Z0-9-_]/g, '_').slice(0, 180);
-    const screenshotPath = path.join(screenshotDir, `${safeName}-${Date.now()}.png`);
-    await this.page.screenshot({ path: screenshotPath, fullPage: true });
-    await this.page.close();
-    await this.context.close();
-});
-
 Given('user opens nobroker website', async function() {
+    this.receiptrent=new ReceiptRent(this.page);
     await this.receiptrent.loadhomepage();
 });
 

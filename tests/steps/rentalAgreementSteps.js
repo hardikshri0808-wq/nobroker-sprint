@@ -1,38 +1,14 @@
-const { Given, When, Then, BeforeAll, AfterAll, Before, setDefaultTimeout } = require('@cucumber/cucumber');
-const { chromium, firefox, webkit } = require('playwright');
+const { Given, When, Then, setDefaultTimeout } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
 const { rentalAgreement } = require('../pages/rentalAgreementPage');
 
 let rental;
-let browser, context, page;
-const selectedBrowser = 'chromium';
 setDefaultTimeout(60000);
 
-BeforeAll(async () => {
-    if (selectedBrowser === 'firefox') {
-        browser = await firefox.launch({headless: false});
-    } else if (selectedBrowser === 'webkit') {
-        browser = await webkit.launch({headless: false});
-    } else {
-        browser = await chromium.launch({headless: false});
-    }
-});
-
-Before(async () => {
-    context = await browser.newContext({storageState: 'tests/auth/authData.json'});
-    page = await context.newPage();
-    rental = new rentalAgreement(page);
-});
-
-AfterAll(async () => {
-    await page.close();
-    await context.close();
-    await browser.close();
-});
-
 Given('user launches NoBroker application', async function () {
+    rental = new rentalAgreement(this.page);
     await rental.launchUrl('https://www.nobroker.in/');
-    await expect(page).toHaveURL('https://www.nobroker.in/');
+    await expect(this.page).toHaveURL('https://www.nobroker.in/');
 });
 
 Given('user navigates to rental agreement service', async function () {
