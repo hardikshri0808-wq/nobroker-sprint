@@ -52,7 +52,7 @@ class SearchResultPage {
 
             this.page.context().waitForEvent('page'),
 
-            this.page.locator(`#article_${sequence - 1}`).click()
+            this.page.locator(`#article_${sequence +1}`).click()
         ]);
 
         // Wait for page load
