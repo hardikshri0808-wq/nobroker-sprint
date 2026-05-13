@@ -1,0 +1,45 @@
+{
+  "rentReceiptData": [
+    {
+      "TenantName": "David",
+      "TenantNumber": "9876543210",
+      "rent": "15000",
+      "rentedPropertyAddress": "Green Park Apartment",
+      "receiptstartdate": "01/02/2023",
+      "email": "david@gmail.com",
+      "ownername": "Robert",
+      "ownerphone": "9876501234",
+      "ownerpan": "BBBBB8888B",
+      "owneraddress": "Delhi NCR",
+      "receiptenddate": "28/02/2023"
+    },
+
+    {
+      "TenantName": "Khan",
+      "TenantNumber": "9123456780",
+      "rent": "22000",
+      "rentedPropertyAddress": "Palm Residency",
+      "receiptstartdate": "01/03/2023",
+      "email": "emma@yahoo.com",
+      "ownername": "Daniel",
+      "ownerphone": "9012345678",
+      "ownerpan": "CCCCC7777C",
+      "owneraddress": "Mumbai Central",
+      "receiptenddate": "31/03/2023"
+    },
+
+    {
+      "TenantName": "Olivia",
+      "TenantNumber": "9098765432",
+      "rent": "30000",
+      "rentedPropertyAddress": "Royal Heights",
+      "receiptstartdate": "01/07/2023",
+      "email": "olivia@yahoo.com",
+      "ownername": "William",
+      "ownerphone": "7676767676",
+      "ownerpan": "GGGGG3333G",
+      "owneraddress": "Chennai South",
+      "receiptenddate": "31/07/2023"
+    }
+  ]
+}
