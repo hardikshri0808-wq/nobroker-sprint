@@ -1,4 +1,6 @@
 const { expect } = require('@playwright/test');
+const { waitForOverlayGone } = require('../../utils/browserUtils');
+
 class AmentiesPage {
     constructor(page) {
         this.page = page;
@@ -12,10 +14,6 @@ class AmentiesPage {
         this.gatedSecurity = page.locator(`//input[@id="positive-btn"][@name='Gated Security']`);
         this.propertyShower = page.locator('#aea__HOUSE_KEY_WITH-aea__HOUSE_KEY_WITH-nbInput');
         this.saveAndContinueBtn = page.locator('#saveAndContinue');
-    }
-
-    async waitForOverlayGone(timeout = 20000) {
-        await this.page.locator('.busy-holder').waitFor({ state: 'hidden', timeout }).catch(() => {});
     }
 
     async verifyAmentiesPageLoaded() {
@@ -50,7 +48,7 @@ class AmentiesPage {
         
         await option.last().click();
         
-                // VERIFY
+        // VERIFY
         await expect(this.waterSupplySelector).toContainText(supply);
         //Corporation or Borewell or Both
     }
@@ -92,9 +90,9 @@ class AmentiesPage {
     }
 
     async clickSaveAndContinue() {
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
         await this.saveAndContinueBtn.click();
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
     }
 }
 

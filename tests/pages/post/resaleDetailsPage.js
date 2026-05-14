@@ -1,4 +1,6 @@
 const { expect } = require('@playwright/test');
+const { waitForOverlayGone } = require('../../utils/browserUtils');
+
 class ResaleDetailsPage {
     constructor(page) {
         this.page = page;
@@ -8,10 +10,6 @@ class ResaleDetailsPage {
         this.parkingType = page.locator('#parkingType');
         this.description = page.getByPlaceholder('Write a few lines about your property something which is special and makes your property stand out. Please do not mention your contact details in any format.');
         this.saveAndContinueBtn = page.locator('#saveAndContinue');
-    }
-
-    async waitForOverlayGone(timeout = 20000) {
-        await this.page.locator('.busy-holder').waitFor({ state: 'hidden', timeout }).catch(() => {});
     }
 
     async verifyResalePageLoaded() {
@@ -65,9 +63,9 @@ class ResaleDetailsPage {
     }
 
     async clickSaveAndContinue() {
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
         await this.saveAndContinueBtn.click();
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
     }
 }
 

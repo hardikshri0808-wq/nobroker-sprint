@@ -29,7 +29,7 @@ class CommercialPage {
     
         this.packersAndMoverstab = page.locator('//a[text()="Packers and Movers"]').first()
 
-        this.paintingAndCleaningtab = page.locator('//a[text()="Painting & Cleaning"]').first()
+        this.paintingAndCleaningtab = page.locator('//a[text()="Painting & Cleaning"]');
     }
 
     async OpenApplication(){
@@ -104,11 +104,21 @@ class CommercialPage {
     }
 
     async selectPaintingAndCleaning(){
-        await this.menu.click();
-        await this.page.waitForTimeout(500);
-        await this.paintingAndCleaningtab.click()  
-    }
 
+        await this.menu.waitFor({
+            state: 'visible',
+            timeout: 10000
+        });
+
+        await this.menu.click();
+
+        await this.paintingAndCleaningtab.waitFor({
+            state: 'visible',
+            timeout: 10000
+        });
+
+        await this.paintingAndCleaningtab.click();
+    }
 
 }
 

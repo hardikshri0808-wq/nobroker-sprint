@@ -1,4 +1,5 @@
 const { expect } = require('@playwright/test');
+const { waitForOverlayGone } = require('../../utils/browserUtils');
 
 class PropertyDetailsPage {
     constructor(page) {
@@ -11,10 +12,6 @@ class PropertyDetailsPage {
         this.facingSelector = page.locator('#propertyFacing');
         this.noOfFloorSelector = page.locator('#commercialTotalSearch');
         this.saveAndContinueBtn = page.locator('#saveAndContinue');
-    }
-
-    async waitForOverlayGone(timeout = 20000) {
-        await this.page.locator('.busy-holder').waitFor({ state: 'hidden', timeout }).catch(() => {});
     }
 
     async verifyPropertyDetailsPage() {
@@ -150,7 +147,7 @@ class PropertyDetailsPage {
     }
 
     async clickSaveAndContinue() {
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
 
         await this.saveAndContinueBtn.waitFor({
             state: 'visible',
@@ -166,7 +163,7 @@ class PropertyDetailsPage {
         // WAIT FOR NEXT PAGE TO STABILIZE
         await this.page.waitForTimeout(2000);
 
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
 
         // VERIFY LOCALITY PAGE OPENED
         await this.page.getByPlaceholder(

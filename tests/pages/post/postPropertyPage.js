@@ -1,3 +1,5 @@
+const { waitForOverlayGone } = require('../../utils/browserUtils');
+
 class PostPropertyPage {
 
     constructor(page) {
@@ -9,30 +11,24 @@ class PostPropertyPage {
         this.startPostingBtn = page.getByRole('button', { name: 'Start Posting Your Ad For FREE' });
     }
 
-    /** Wait for the busy-holder/loading overlay to disappear */
-    async waitForOverlayGone(timeout = 20000) {
-        await this.page.locator('.busy-holder').waitFor({ state: 'hidden', timeout }).catch(() => {});
-        await this.page.locator('.busy-holder.backdrop').waitFor({ state: 'hidden', timeout }).catch(() => {});
-    }
-
     async handleIntroPage() {
         // Wait for page to settle after navigation to post-property form
         await this.page.waitForLoadState('domcontentloaded');
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
         // If returning user, "Post Now" might be visible
         const postNowCount = await this.postNowBtn.count();
         if (postNowCount > 0) {
             const visible = await this.postNowBtn.first().isVisible();
             if (visible) {
                 await this.postNowBtn.first().click();
-                await this.waitForOverlayGone();
+                await waitForOverlayGone(this.page);
             }
         }
     }
 
     async selectCity(city) {
         // Wait for any loading overlay to vanish before clicking the dropdown
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
         await this.page.waitForLoadState('domcontentloaded');
         await this.cityDropdown.waitFor({ state: 'visible', timeout: 15000 });
         await this.cityDropdown.click();
@@ -45,20 +41,20 @@ class PostPropertyPage {
     }
 
     async toggleWhatsApp() {
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
         await this.whatsAppToggle.click();
     }
 
     async selectAdType() {
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
         await this.resaleBtn.click();
     }
 
     async startPosting() {
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
         await this.startPostingBtn.waitFor({ state: 'visible', timeout: 10000 });
         await this.startPostingBtn.click();
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
     }
 }
 

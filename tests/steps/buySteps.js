@@ -4,142 +4,120 @@ const { Given, When, Then, setDefaultTimeout } = require('@cucumber/cucumber');
 // Import assertion library
 const { expect } = require('@playwright/test');
 
-// Import HomePage and searhcresultpage class
-const HomePage = require('../pages/homePage');
+// Import page classes
+const HomePage = require('../pages/HomePage');
 const SearchResultPage = require('../pages/buy/searchResultPage');
 const PropertyDetailsPage = require('../pages/buy/propertyDetailsPage');
 setDefaultTimeout(60000);
 
-let homePage;
-let searchResultPage;
-let propertyDetailsPage;
-let newTab;
-
 
 // Open NoBroker website
 Given('user opens NoBroker application', async function () {
-
-    await homePage.openApplication();
+    this.homePage = new HomePage(this.page);
+    await this.homePage.openApplication();
 });
 
 
 // Click Buy tab
 When('user clicks Buy tab', async function () {
-
-    await homePage.clickBuyTab();
+    await this.homePage.clickBuyTab();
 });
 
 
 // Select city dynamically
 When('user selects city {string}', async function (city) {
-
-    await homePage.selectCity(city);
+    await this.homePage.selectCity(city);
 });
 
 
 // Enter property location dynamically
 When('user enters location {string}', async function (location) {
-
-    await homePage.enterLocation(location);
+    await this.homePage.enterLocation(location);
 });
 
 
 // Select BHK dynamically
 When('user selects {string} BHK filter', async function (bhk) {
-
-    await homePage.selectBHK(bhk);
+    await this.homePage.selectBHK(bhk);
 });
 
 
 // Click Search button
 When('user clicks Search button', async function () {
-
-    await homePage.clickSearch();
+    await this.homePage.clickSearch();
 });
 
 
 // Verify results page opens
 Then('property results page should open', async function () {
-
     // Wait for results page
-    await page.waitForTimeout(3000);
+    await this.page.waitForTimeout(3000);
 
     // Verify URL
-    await expect(page).toHaveURL(/property/);
+    await expect(this.page).toHaveURL(/property/);
 
     // Create SearchResultPage object
-    searchResultPage = new SearchResultPage(page);
+    this.searchResultPage = new SearchResultPage(this.page);
 });
 
 Then('property cards should be displayed', async function () {
-
-    await searchResultPage.verifyResultsLoaded();
+    await this.searchResultPage.verifyResultsLoaded();
 });
 
 When('user applies sort option {string}', async function (sortOption) {
-
-    await searchResultPage.applySort(sortOption);
+    await this.searchResultPage.applySort(sortOption);
 });
 
 When('user applies furnishing filter {string}', async function (furnish) {
-
-    await searchResultPage.furnishFilter(furnish);
+    await this.searchResultPage.furnishFilter(furnish);
 });
 
 When('user applies parking filter {string}', async function (parking) {
-
-    await searchResultPage.parkingFilter(parking);
+    await this.searchResultPage.parkingFilter(parking);
 });
 
 
 When('user opens property article {string}', async function (articleNumber) {
-
     // Open article and capture new tab
-    newTab = await searchResultPage.openArticle(articleNumber);
+    this.newTab = await this.searchResultPage.openArticle(articleNumber);
 
     // Create PropertyDetailsPage object
-    propertyDetailsPage = new PropertyDetailsPage(newTab);
+    this.propertyDetailsPage = new PropertyDetailsPage(this.newTab);
 });
 
 
 Then('property details page should open', async function () {
-    // Open article and capture new tab
-    await propertyDetailsPage.verifyDetailsPage();
+    await this.propertyDetailsPage.verifyDetailsPage();
 });
 
 
 When('user clicks Schedule Visit button', async function () {
-
-    await propertyDetailsPage.clickScheduleVisit();
+    await this.propertyDetailsPage.clickScheduleVisit();
 });
 
 
 // Select available date
 When('user selects available visit date', async function () {
-
-    await propertyDetailsPage.selectVisitDate();
+    await this.propertyDetailsPage.selectVisitDate();
 });
 
 // Select available time slot
 When('user selects available time slot', async function () {
-
-    await propertyDetailsPage.selectTimeSlot();
+    await this.propertyDetailsPage.selectTimeSlot();
 });
 
 // Confirm booking
 When('user confirms visit booking', async function () {
-
-    await propertyDetailsPage.confirmVisitBooking();
+    await this.propertyDetailsPage.confirmVisitBooking();
 });
 
 
 // Verify booking confirmation
 Then('booking confirmation should be displayed', async function () {
-
-    await propertyDetailsPage.verifyBookingConfirmation();
+    await this.propertyDetailsPage.verifyBookingConfirmation();
 });
 
-Then('invalid locality validation message should appear',async function () {
-    searchResultPage = new SearchResultPage(page);
-    await searchResultPage.verifyErrorMessage();
+Then('invalid locality validation message should appear', async function () {
+    this.searchResultPage = new SearchResultPage(this.page);
+    await this.searchResultPage.verifyErrorMessage();
 });

@@ -6,7 +6,11 @@ class PropertyDetailsPage {
 
         this.page = page;
 
+
         // LOCATORS
+
+        this.closeChatBtn = page.locator('.close-btn.css-ryujop');
+
         this.scheduleVisitBtn = page.getByRole('button', { name:'Schedule Visit'});
 
         this.validDateSelector = page.locator(`//span[@class="text-[#333] font-semibold text-20  po:text-18"]`);
@@ -26,12 +30,33 @@ class PropertyDetailsPage {
         await expect(this.page).toHaveURL(/property/);
     }
 
+    async handleChatPopup() {
+
+        try {
+
+            const chatFrame = this.page.frameLocator('//iframe[@class="css-1fapw16"]');
+
+            const closeBtn = chatFrame.locator('.close-btn.css-ryujop');
+
+            if (await closeBtn.isVisible({ timeout: 6000 })) {
+
+                await closeBtn.click({force: true});
+
+                console.log('Chat popup closed');
+            }
+
+        } catch (error) {
+
+            console.log('Chat popup not found');
+        }
+    }
 
 
     // Click Schedule Visit button
     async clickScheduleVisit() {
-
-        await this.scheduleVisitBtn.click();
+        await this.page.waitForTimeout(2000);
+        await this.handleChatPopup();
+        await this.scheduleVisitBtn.click({force: true});
     }
 
     async selectVisitDate() {

@@ -1,5 +1,6 @@
 const { expect } = require('@playwright/test');
 const path = require('path');
+const { waitForOverlayGone } = require('../../utils/browserUtils');
 
 class InfoPage {
     constructor(page) {
@@ -18,10 +19,6 @@ class InfoPage {
         this.endTimeSelector = page.getByPlaceholder('End time');
         this.finishPostingBtn = page.getByRole('button', { name: 'Finish Posting' });
         this.congratsMessage = page.getByText('Congratulations!');
-    }
-
-    async waitForOverlayGone(timeout = 20000) {
-        await this.page.locator('.busy-holder').waitFor({ state: 'hidden', timeout }).catch(() => {});
     }
 
     async verifyInfoPageLoaded() {
@@ -125,9 +122,10 @@ class InfoPage {
         await expect(this.occupancyCertificateSelector).toContainText(choice);
         //Yes or No or Don't Know
     }
+
     async clickSaveAndContinue() {
 
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
 
         await this.saveAndContinueBtn.waitFor({
             state: 'visible',
@@ -144,6 +142,7 @@ class InfoPage {
             timeout: 40000
         });
     }
+
     async verifyAvailabilitySelector() {
         await this.everydayAvailabilitySelector.waitFor({
             state: 'visible',
@@ -187,10 +186,8 @@ class InfoPage {
             .toContain(endTimeValue.toLowerCase());
     }
 
-    
-
     async clickFinishPosting() {
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
         await this.finishPostingBtn.waitFor({ state: 'visible', timeout: 10000 });
         await this.finishPostingBtn.click();
     }

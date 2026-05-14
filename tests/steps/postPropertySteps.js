@@ -7,8 +7,9 @@ const {
 
 const { expect } = require('@playwright/test');
 setDefaultTimeout(60000);
+
 // IMPORT PAGE FILES
-const HomePage = require('../pages/homePage');
+const HomePage = require('../pages/HomePage');
 const PostPropertyPage = require('../pages/post/postPropertyPage');
 const PropertyDetailsPage = require('../pages/post/propertyDetailsPage');
 const LocalityDetailsPage = require('../pages/post/localityDetailsPage');
@@ -16,39 +17,31 @@ const ResaleDetailsPage = require('../pages/post/resaleDetailsPage');
 const AmenitiesPage = require('../pages/post/amentiesPage');
 const InfoPage = require('../pages/post/infoPage');
 
-let homePage;
-let postPropertyPage;
-let propertyDetailsPage;
-let localityDetailsPage;
-let resaleDetailsPage;
-let amenitiesPage;
-let infoPage;
-
 
 //  HOME PAGE 
 
 Given('user opens NoBroker post property application', async function () {
-    homePage = new HomePage(this.page);
-    postPropertyPage = new PostPropertyPage(this.page);
-    propertyDetailsPage = new PropertyDetailsPage(this.page);
-    localityDetailsPage = new LocalityDetailsPage(this.page);
-    resaleDetailsPage = new ResaleDetailsPage(this.page);
-    amenitiesPage = new AmenitiesPage(this.page);
-    infoPage = new InfoPage(this.page);
+    this.homePage = new HomePage(this.page);
+    this.postPropertyPage = new PostPropertyPage(this.page);
+    this.propertyDetailsPage = new PropertyDetailsPage(this.page);
+    this.localityDetailsPage = new LocalityDetailsPage(this.page);
+    this.resaleDetailsPage = new ResaleDetailsPage(this.page);
+    this.amenitiesPage = new AmenitiesPage(this.page);
+    this.infoPage = new InfoPage(this.page);
 
-    await homePage.openApplication();
+    await this.homePage.openApplication();
 });
 
 
 When('user opens post property menu', async function () {
 
-    await homePage.openMenu();
+    await this.homePage.openMenu();
 });
 
 
 When('user clicks Post Your Property button', async function () {
 
-    await homePage.clickPostYourProperty();
+    await this.homePage.clickPostYourProperty();
 });
 
 
@@ -56,31 +49,31 @@ When('user clicks Post Your Property button', async function () {
 
 When('user handles post property intro page', async function () {
 
-    await postPropertyPage.handleIntroPage();
+    await this.postPropertyPage.handleIntroPage();
 });
 
 
 When('user selects post property city {string}', async function (city) {
 
-    await postPropertyPage.selectCity(city);
+    await this.postPropertyPage.selectCity(city);
 });
 
 
 When('user toggles post property WhatsApp updates', async function () {
 
-    await postPropertyPage.toggleWhatsApp();
+    await this.postPropertyPage.toggleWhatsApp();
 });
 
 
 When('user selects post property ad type', async function () {
 
-    await postPropertyPage.selectAdType();
+    await this.postPropertyPage.selectAdType();
 });
 
 
 When('user clicks post property Start Posting button', async function () {
 
-    await postPropertyPage.startPosting();
+    await this.postPropertyPage.startPosting();
 });
 
 
@@ -88,49 +81,49 @@ When('user clicks post property Start Posting button', async function () {
 
 When('user selects post property type {string}', async function (type) {
 
-    await propertyDetailsPage.selectPropertyType(type);
+    await this.propertyDetailsPage.selectPropertyType(type);
 });
 
 
 When('user selects post property BHK type {string}', async function (type) {
 
-    await propertyDetailsPage.selectBHKType(type);
+    await this.propertyDetailsPage.selectBHKType(type);
 });
 
 
 When('user selects post property ownership type {string}', async function (type) {
 
-    await propertyDetailsPage.selectOwnershipType(type);
+    await this.propertyDetailsPage.selectOwnershipType(type);
 });
 
 
 When('user enters post property built up area {string}', async function (area) {
 
-    await propertyDetailsPage.enterBuiltUpArea(area);
+    await this.propertyDetailsPage.enterBuiltUpArea(area);
 });
 
 
 When('user selects post property age {string}', async function (age) {
 
-    await propertyDetailsPage.selectPropertyAge(age);
+    await this.propertyDetailsPage.selectPropertyAge(age);
 });
 
 
 When('user selects post property facing {string}', async function (facing) {
 
-    await propertyDetailsPage.selectFacing(facing);
+    await this.propertyDetailsPage.selectFacing(facing);
 });
 
 
 When('user selects post property number of floors {string}', async function (floor) {
 
-    await propertyDetailsPage.selectNoOfFloor(floor);
+    await this.propertyDetailsPage.selectNoOfFloor(floor);
 });
 
 
 When('user clicks post property details Save And Continue', async function () {
 
-    await propertyDetailsPage.clickSaveAndContinue();
+    await this.propertyDetailsPage.clickSaveAndContinue();
 });
 
 
@@ -140,17 +133,17 @@ When('user enters post property locality details', async function (dataTable) {
 
     const data = dataTable.rowsHash();
 
-    await localityDetailsPage.selectLocality(data.locality);
+    await this.localityDetailsPage.selectLocality(data.locality);
 
-    await localityDetailsPage.fillLandmark(data.landmark);
+    await this.localityDetailsPage.fillLandmark(data.landmark);
 
 });
 
 
 When('user clicks post property locality Save And Continue', async function () {
 
-    await localityDetailsPage.clickSaveAndContinue();
-    await resaleDetailsPage.verifyResalePageLoaded();
+    await this.localityDetailsPage.clickSaveAndContinue();
+    await this.resaleDetailsPage.verifyResalePageLoaded();
     
 });
 
@@ -159,38 +152,38 @@ When('user clicks post property locality Save And Continue', async function () {
 
 When('user enters post property expected price {string}', async function (price) {
 
-    await resaleDetailsPage.fillExpectedPrice(price);
+    await this.resaleDetailsPage.fillExpectedPrice(price);
 });
 
 
 When('user selects post property available from date', async function () {
 
-    await resaleDetailsPage.fillAvailableFromDate();
+    await this.resaleDetailsPage.fillAvailableFromDate();
 });
 
 
 When('user selects post property furnishing type {string}', async function (type) {
 
-    await resaleDetailsPage.selectFurnishingType(type);
+    await this.resaleDetailsPage.selectFurnishingType(type);
 });
 
 
 When('user selects post property parking type {string}', async function (type) {
 
-    await resaleDetailsPage.selectParkingType(type);
+    await this.resaleDetailsPage.selectParkingType(type);
 });
 
 
 When('user enters post property description {string}', async function (description) {
 
-    await resaleDetailsPage.writeDescription(description);
+    await this.resaleDetailsPage.writeDescription(description);
 });
 
 
 When('user clicks post property resale Save And Continue', async function () {
 
-    await resaleDetailsPage.clickSaveAndContinue();
-    await amenitiesPage.verifyAmentiesPageLoaded();
+    await this.resaleDetailsPage.clickSaveAndContinue();
+    await this.amenitiesPage.verifyAmentiesPageLoaded();
 });
 
 
@@ -198,50 +191,50 @@ When('user clicks post property resale Save And Continue', async function () {
 
 When('user selects {string} post property bathrooms', async function (bathrooms) {
 
-    await amenitiesPage.bathRoomSelect(Number(bathrooms));
+    await this.amenitiesPage.bathRoomSelect(Number(bathrooms));
 });
 
 
 When('user selects {string} post property balconies', async function (balconies) {
 
-    await amenitiesPage.balconySelect(Number(balconies));
+    await this.amenitiesPage.balconySelect(Number(balconies));
 });
 
 
 When('user selects post property water supply {string}', async function (supply) {
 
-    await amenitiesPage.selectWaterSupply(supply);
+    await this.amenitiesPage.selectWaterSupply(supply);
 });
 
 
 When('user selects post property power backup {string}', async function (backup) {
 
-    await amenitiesPage.selectPowerBackup(backup);
+    await this.amenitiesPage.selectPowerBackup(backup);
 });
 
 
 When('user selects post property gym availability {string}', async function (gym) {
 
-    await amenitiesPage.selectGym(gym === 'Yes');
+    await this.amenitiesPage.selectGym(gym === 'Yes');
 });
 
 
 When('user selects post property gated security availability {string}', async function (security) {
 
-    await amenitiesPage.selectGatedSecurity(security === 'Yes');
+    await this.amenitiesPage.selectGatedSecurity(security === 'Yes');
 });
 
 
 When('user selects post property shower type {string}', async function (type) {
 
-    await amenitiesPage.selectPropertyShower(type);
+    await this.amenitiesPage.selectPropertyShower(type);
 });
 
 
 When('user clicks post property amenities Save And Continue', async function () {
 
-    await amenitiesPage.clickSaveAndContinue();
-    await infoPage.verifyInfoPageLoaded();
+    await this.amenitiesPage.clickSaveAndContinue();
+    await this.infoPage.verifyInfoPageLoaded();
 });
 
 
@@ -249,66 +242,66 @@ When('user clicks post property amenities Save And Continue', async function () 
 
 When('user uploads post property photos', async function () {
 
-    await infoPage.uploadPhotos();
-    await infoPage.clickGallerySaveAndContinue();
+    await this.infoPage.uploadPhotos();
+    await this.infoPage.clickGallerySaveAndContinue();
 });
 
 
 When('user selects post property sale deed option {string}', async function (choice) {
 
-    await infoPage.selectSaleDeed(choice);
+    await this.infoPage.selectSaleDeed(choice);
 });
 
 // When('user selects post property completion certificate option {string}', async function (choice) {
 
-//     await infoPage.selectCompletionCertificate(choice);
+//     await this.infoPage.selectCompletionCertificate(choice);
 // });
 // When('user selects post property khata option {string}', async function (choice) {
 
-//     await infoPage.selectKhata(choice);
+//     await this.infoPage.selectKhata(choice);
 // });
 When('user selects post property tax option {string}', async function (choice) {
 
-    await infoPage.selectPropertyTaxPaid(choice);
+    await this.infoPage.selectPropertyTaxPaid(choice);
 });
 
 
 When('user selects post property occupancy certificate option {string}', async function (choice) {
 
-    await infoPage.selectOccupancyCertificate(choice);
+    await this.infoPage.selectOccupancyCertificate(choice);
 });
 
 When('user clicks post property additional info Save And Continue', async function () {
 
-    await infoPage.clickSaveAndContinue();
+    await this.infoPage.clickSaveAndContinue();
 });
 
 
 When('user selects post property availability type {string}', async function (type) {
 
-    await infoPage.selectAvailability(type);
+    await this.infoPage.selectAvailability(type);
 });
 
 
 When('user selects post property start time {string}', async function (time) {
 
-    await infoPage.selectStartTime(time);
+    await this.infoPage.selectStartTime(time);
 });
 
 
 When('user selects post property end time {string}', async function (time) {
 
-    await infoPage.selectEndTime(time);
+    await this.infoPage.selectEndTime(time);
 });
 
 
 When('user clicks post property Finish Posting button', async function () {
 
-    await infoPage.clickFinishPosting();
+    await this.infoPage.clickFinishPosting();
 });
 
 
 Then('property should be posted successfully', async function () {
 
-    await infoPage.verifyPosting();
+    await this.infoPage.verifyPosting();
 });

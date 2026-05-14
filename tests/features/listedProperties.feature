@@ -2,7 +2,7 @@
 Feature: Builder Project Exploration
 
     Background:
-        Given user launches NoBroker application
+        Given builder project user launches NoBroker application
 
     Scenario Outline: USER SHOULD BE ABLE TO EXPLORE BUILDER PROJECT DETAILS SUCCESSFULLY
 

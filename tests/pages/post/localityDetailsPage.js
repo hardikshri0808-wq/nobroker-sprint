@@ -1,4 +1,5 @@
 const { expect } = require('@playwright/test');
+const { waitForOverlayGone } = require('../../utils/browserUtils');
 
 class LocalityDetailsPage {
 
@@ -23,19 +24,6 @@ class LocalityDetailsPage {
         );
     }
 
-    async waitForOverlayGone(timeout = 30000) {
-
-        const overlay = this.page.locator('.busy-holder');
-
-        if (await overlay.count() > 0) {
-
-            await overlay.last().waitFor({
-                state: 'hidden',
-                timeout
-            }).catch(() => {});
-        }
-    }
-
     async verifyLocalityPageLoaded() {
 
         await this.localitySelector.waitFor({
@@ -48,7 +36,7 @@ class LocalityDetailsPage {
 
     async selectLocality(locality) {
 
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
 
         await this.localitySelector.waitFor({
             state: 'visible',
@@ -82,7 +70,7 @@ class LocalityDetailsPage {
         // WAIT FOR MAP + BACKEND UPDATE
         await this.page.waitForTimeout(2500);
 
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
 
         // VERIFY VALUE SELECTED
         await expect(this.localitySelector)
@@ -112,7 +100,7 @@ class LocalityDetailsPage {
 
     async clickSaveAndContinue() {
 
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
 
         // EXTRA STABILIZATION FOR GOOGLE MAPS
         await this.page.waitForTimeout(2000);
@@ -141,7 +129,7 @@ class LocalityDetailsPage {
         // WAIT FOR PAGE TRANSITION
         await this.page.waitForTimeout(3000);
 
-        await this.waitForOverlayGone();
+        await waitForOverlayGone(this.page);
 
         // VERIFY RESALE PAGE LOADED
         await this.page.getByPlaceholder(

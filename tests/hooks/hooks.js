@@ -1,5 +1,5 @@
 const { Before, After, BeforeAll, AfterAll, setDefaultTimeout } = require('@cucumber/cucumber');
-const { chromium, firefox, webkit } = require('playwright');
+const { launchBrowser } = require('../utils/browserUtils');
 const fs = require('fs');
 const path = require('path');
 
@@ -8,42 +8,26 @@ setDefaultTimeout(30 * 1000);
 const selectedBrowser = 'chromium';
 
 let browser;
-let context;
-let page;
 
 BeforeAll(async () => {
-    if (selectedBrowser === 'firefox') {
-        browser = await firefox.launch({
-            headless: false
-        });
-    }
-    else if (selectedBrowser === 'webkit') {
-        browser = await webkit.launch({
-            headless: false
-        });
-    }
-    else {
-        browser = await chromium.launch({
-            headless: false
-        });
-    }
+    browser = await launchBrowser(selectedBrowser);
 });
 
 Before(async function () {
     // Create new context for each scenario using the browser launched in BeforeAll
-    context = await browser.newContext({
+    const context = await browser.newContext({
         storageState: 'tests/auth/authData.json',
         recordVideo: { dir: 'test-results/videos' }
     });
 
-    page = await context.newPage();
+    const page = await context.newPage();
 
-    // Make page available to all steps
+    // Make browser, context and page available to all steps via 'this'
     this.browser = browser;
     this.context = context;
     this.page = page;
 
-    //Handling All Dialogs(Alerts, Confirmations, Prompts)
+    // Handle all dialogs (alerts, confirmations, prompts)
     this.page.on('dialog', async dialog => {
         await dialog.dismiss();
     });
@@ -57,21 +41,21 @@ After(async function (scenario) {
             fs.mkdirSync(screenshotDir, { recursive: true });
         }
         const screenshotPath = path.join(screenshotDir, `${scenario.pickle.name}.png`);
-        await page.screenshot({ path: screenshotPath });
+        await this.page.screenshot({ path: screenshotPath });
         console.log(`Screenshot saved: ${screenshotPath}`);
     }
 
-    // Save video on failure
-    if (scenario.result.status === 'FAILED' && context) {
-        const videoPath = await context.video?.path();
+    // Save video path on failure
+    if (scenario.result.status === 'FAILED' && this.context) {
+        const videoPath = await this.context.video?.path();
         if (videoPath) {
             console.log(`Video saved: ${videoPath}`);
         }
     }
 
     // Close context after each scenario (but keep browser alive for next scenario)
-    if (context) {
-        await context.close();
+    if (this.context) {
+        await this.context.close();
     }
 });
 

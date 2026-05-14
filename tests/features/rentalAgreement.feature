@@ -28,7 +28,7 @@ Feature: Rental Agreement Creation
 
     Examples:
         | rentAmount | depositAmount | filePath | stampAmount | agreementDuration | MonthName | startDate | role | landlordName | landlordEmail | landlordPhone | tenantName | tenantEmail | tenantPhone | fullName | email | phone | deliveryAddress | pincode | bankName |
-        | 45000 | 10000 | upload-files/wall1.pdf | 100 | 11 Months | January 2026 | 18 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 | Aryan | Aryan@gmail.com | 9876543210 | Chandigarh University | 141018 | HDFC |
+        | 45000 | 10000 | upload-files/samplePDF.pdf | 100 | 11 Months | January 2026 | 18 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 | Aryan | Aryan@gmail.com | 9876543210 | Chandigarh University | 141018 | HDFC |
 
 
     @negative1
@@ -54,7 +54,7 @@ Feature: Rental Agreement Creation
 
     Examples:
         | rentAmount | depositAmount | filePath | stampAmount | agreementDuration | MonthName | startDate | role | landlordName | landlordEmail | landlordPhone | tenantName | tenantEmail | tenantPhone | invalidFullName |
-        | 45000 | 10000 | upload-files/wall1.pdf | 100 | 11 Months | January 2026 | 18 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 | Aryan123 |
+        | 45000 | 10000 | upload-files/samplePDF.pdf | 100 | 11 Months | January 2026 | 19 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 | Aryan123 |
 
 
     @negative2
@@ -80,7 +80,7 @@ Feature: Rental Agreement Creation
 
     Examples:
         | rentAmount | depositAmount | filePath | stampAmount | agreementDuration | MonthName | startDate | role | landlordName | landlordEmail | landlordPhone | tenantName | tenantEmail | tenantPhone | invalidEmail |
-        | 45000 | 10000 | upload-files/wall1.pdf | 100 | 11 Months | January 2026 | 18 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 | aryangmail.com |
+        | 45000 | 10000 | upload-files/samplePDF.pdf | 100 | 11 Months | January 2026 | 20 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 | aryangmail.com |
 
 
     @negative3
@@ -106,7 +106,7 @@ Feature: Rental Agreement Creation
 
     Examples:
         | rentAmount | depositAmount | filePath | stampAmount | agreementDuration | MonthName | startDate | role | landlordName | landlordEmail | landlordPhone | tenantName | tenantEmail | tenantPhone | invalidPhone |
-        | 45000 | 10000 | upload-files/wall1.pdf | 100 | 11 Months | January 2026 | 18 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 | 123 |
+        | 45000 | 10000 | upload-files/samplePDF.pdf | 100 | 11 Months | January 2026 | 21 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 | 123 |
 
 
     @negative4
@@ -132,7 +132,7 @@ Feature: Rental Agreement Creation
 
     Examples:
         | rentAmount | depositAmount | filePath | stampAmount | agreementDuration | MonthName | startDate | role | landlordName | landlordEmail | landlordPhone | tenantName | tenantEmail | tenantPhone |
-        | 45000 | 10000 | upload-files/wall1.pdf | 100 | 11 Months | January 2026 | 18 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 |
+        | 45000 | 10000 | upload-files/samplePDF.pdf | 100 | 11 Months | January 2026 | 22 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 |
 
 
     @negative5
@@ -158,4 +158,4 @@ Feature: Rental Agreement Creation
 
     Examples:
         | rentAmount | depositAmount | filePath | stampAmount | agreementDuration | MonthName | startDate | role | landlordName | landlordEmail | landlordPhone | tenantName | tenantEmail | tenantPhone |
-        | 45000 | 10000 | upload-files/wall1.pdf | 100 | 11 Months | January 2026 | 18 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 |
+        | 45000 | 10000 | upload-files/samplePDF.pdf | 100 | 11 Months | January 2026 | 24 | Tenant | Harman | harman@gmail.com | 7788445599 | Aman | aman@gmail.com | 7744835599 |

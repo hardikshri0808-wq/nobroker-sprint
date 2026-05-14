@@ -19,6 +19,17 @@ async function launchBrowser(browserName = 'chromium') {
     });
 }
 
+/**
+ * Waits for the NoBroker busy-holder overlay(s) to disappear.
+ * @param {import('playwright').Page} page
+ * @param {number} timeout - ms to wait (default 20000)
+ */
+async function waitForOverlayGone(page, timeout = 20000) {
+    await page.locator('.busy-holder').waitFor({ state: 'hidden', timeout }).catch(() => {});
+    await page.locator('.busy-holder.backdrop').waitFor({ state: 'hidden', timeout }).catch(() => {});
+}
+
 module.exports = {
-    launchBrowser
+    launchBrowser,
+    waitForOverlayGone
 };
