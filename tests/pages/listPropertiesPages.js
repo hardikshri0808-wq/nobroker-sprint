@@ -53,9 +53,6 @@ class BuilderProject {
         await this.newLaunchProperties.click();
     }
 
-    // async downloadBrochure() {
-    //     await this.downloadBrochureDiv.click();
-    // }
 
     async showInterest() {
         await this.showInterestDiv.click();
@@ -78,9 +75,6 @@ class BuilderProject {
         await this.viewallAmenitiesButton.click();
     }
 
-    // async viewAboutProjectSpan() {
-    //     await this.viewAboutProjectButton.click();
-    // }
 
     async viewDetailedComparisonDiv() {
         await this.viewDetailedComparison.scrollIntoViewIfNeeded();

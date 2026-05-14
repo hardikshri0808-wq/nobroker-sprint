@@ -51,10 +51,6 @@ When('user expresses interest in the project',
         await expect(this.builderProjectPage.downloadBrochureDiv).toBeVisible();
     });
 
-// Then('user should be able to access project brochure',
-//     async function () {
-//         await this.builderProjectPage.downloadBrochure();
-//     });
 
 When('user requests builder contact information',
     async function () {
@@ -84,8 +80,6 @@ When(
     async function () {
         await expect(this.builderProjectPage.viewallAmenitiesButton).toBeVisible();
         await this.builderProjectPage.viewallAmenitiesSpan();
-        // await expect(this.builderProjectPage.viewAboutProjectButton).toBeVisible();
-        // await this.builderProjectPage.viewAboutProjectSpan();
     });
 
 Then(
