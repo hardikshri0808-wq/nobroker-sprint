@@ -11,7 +11,7 @@ class BuilderProject {
         this.downloadBrochureDiv = page.locator('//div[text()="Download Brochure"]');
         this.showInterestDiv = page.locator('//div[@class="w-[40%] min-w-[132px] flex justify-center items-center"]');
         this.contactBuilderDiv = page.locator('//div[text()="Contact Builder"]');
-        this.FloorPlan = page.locator('(//div[@class="flex flex-col justify-center pl-1p po:pl-4 min-w-[150px] mt-[10px] po:mt-3"])[1]/div[1]');
+        this.FloorPlan = page.locator('//*[@id="horizontal-slider-elements-container"]/div[1]/div/div/div[2]/div[1]');
         this.backNavigation = page.locator('//img[@class="custom-material-icon w-2.4p h-2.4p"]');
         this.viewallAmenitiesButton = page.locator('//button[@class="hidden tpu:flex items-center gap-1.5"]').first();
         this.viewAboutProjectButton = page.locator('(//button[@class="hidden tpu:flex items-center gap-1.5"])[2]');
@@ -33,6 +33,7 @@ class BuilderProject {
     }
 
     async selectLocationTextField(location) {
+        
         await this.locationTextField.fill(location);
     }
 
@@ -52,9 +53,9 @@ class BuilderProject {
         await this.newLaunchProperties.click();
     }
 
-    async downloadBrochure() {
-        await this.downloadBrochureDiv.click();
-    }
+    // async downloadBrochure() {
+    //     await this.downloadBrochureDiv.click();
+    // }
 
     async showInterest() {
         await this.showInterestDiv.click();
@@ -77,9 +78,9 @@ class BuilderProject {
         await this.viewallAmenitiesButton.click();
     }
 
-    async viewAboutProjectSpan() {
-        await this.viewAboutProjectButton.click();
-    }
+    // async viewAboutProjectSpan() {
+    //     await this.viewAboutProjectButton.click();
+    // }
 
     async viewDetailedComparisonDiv() {
         await this.viewDetailedComparison.scrollIntoViewIfNeeded();

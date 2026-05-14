@@ -28,6 +28,10 @@ class PackersMoversPage{
     }
     //Add Location
     async SelectCity(city){
+        await this.seachcity.waitFor({
+            state: 'visible',
+            timeout: 3000
+        });
         await this.seachcity.click()
         await this.page.waitForTimeout(3000)
         try {

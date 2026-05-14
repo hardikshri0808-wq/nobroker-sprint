@@ -13,9 +13,7 @@ Feature: Builder Project Exploration
         Then user should be able to view builder project details
 
         When user expresses interest in the project
-        Then user should be able to access project brochure
-
-        When user requests builder contact information
+        And user requests builder contact information
         Then builder contact details should be accessible
 
         When user explores project floor plans

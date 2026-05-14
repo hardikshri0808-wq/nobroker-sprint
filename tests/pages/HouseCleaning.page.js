@@ -26,7 +26,7 @@ class HomecleaningPage {
         await this.fullhousecleaning.click();
 
         // Select service
-        await this.selectService.first().click();
+        await this.selectService.nth(4).click();
         await this.page.waitForTimeout(2000);
         
         // Select house size

@@ -33,7 +33,15 @@ class SellerPlansPage {
 
     async openWebsite(url) {
 
-        await this.page.goto(url, {waitUntil: 'domcontentloaded',timeout: 60000});
+        await this.page.goto(url, {
+            waitUntil: 'domcontentloaded',
+            timeout: 60000
+        });
+
+        await this.menuButton.waitFor({
+            state: 'visible',
+            timeout: 15000
+        });
     }
 
     async clickMenu() {
@@ -50,14 +58,19 @@ class SellerPlansPage {
 
     async clickViewQR() {
 
-    await this.page.waitForLoadState('networkidle');
+    const viewButton = this.page
+            .getByRole('button', { name: 'View' })
+            .first();
 
-    const viewButton = this.page.getByRole('button', { name: 'View' }).first();
+        await viewButton.waitFor({
+            state: 'visible',
+            timeout: 10000
+        });
 
-    await viewButton.waitFor({state: 'visible',timeout: 10000});
+        await viewButton.scrollIntoViewIfNeeded();
 
-    await viewButton.click({ force: true });
-}
+        await viewButton.click();
+    }
 
     async clickShowQR() {
 

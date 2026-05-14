@@ -1,10 +1,11 @@
+//eAasthiPage.js
 class EAasthiPage {
 
     constructor(page) {
         this.page = page;
 
         //e-Aasthi Button
-        this.eAasthiButton = page.locator('//a[text()="e-AASTHI BMP"]');
+        this.eAasthiButton = page.locator('//a[text()="e-AASTHI BBMP"]');
     }
 
     // opening website
@@ -52,14 +53,23 @@ class EAasthiPage {
 
    async enterPhone(phone) {
     await this.phoneField.waitFor({state: 'visible',timeout: 15000});
+    await this.page.waitForTimeout(1000);
+    // Click to focus
     await this.phoneField.click();
-    await this.phoneField.clear();
-    await this.phoneField.pressSequentially(phone, { delay: 100 });
+    await this.page.waitForTimeout(500);
+    // Use fill which is more reliable for custom inputs
+    await this.phoneField.fill(phone);
+    await this.page.waitForTimeout(1000);
 }
 
     async clickSubmit() {
         await this.submitButton.waitFor({state: 'visible',timeout: 15000});
+        // Scroll button into view
+        await this.submitButton.scrollIntoViewIfNeeded();
+        await this.page.waitForTimeout(200);
+        // Click the button
         await this.submitButton.click({ force: true });
+        await this.page.waitForTimeout(500);
     }
 
     async getValidationErrorForField(fieldName) {
@@ -158,4 +168,3 @@ class EAasthiPage {
 
 module.exports = EAasthiPage;
 
-module.exports = EAasthiPage;

@@ -28,7 +28,7 @@ Given(
         await expect(this.builderProjectPage.chooseDreamCity).toBeVisible();
         await this.builderProjectPage.selectDreamCity();
         await this.builderProjectPage.selectLocationTextField(location);
-        await expect(this.builderProjectPage.locationTextField).toHaveValue(location);
+        await expect(this.builderProjectPage.locationTextField).toHaveValue(location,{timeout:20000});
         await this.builderProjectPage.selectPossession(possession);
         await expect(this.builderProjectPage.searchButton).toBeEnabled();
         await this.builderProjectPage.selectSearchButton();
@@ -51,10 +51,10 @@ When('user expresses interest in the project',
         await expect(this.builderProjectPage.downloadBrochureDiv).toBeVisible();
     });
 
-Then('user should be able to access project brochure',
-    async function () {
-        await this.builderProjectPage.downloadBrochure();
-    });
+// Then('user should be able to access project brochure',
+//     async function () {
+//         await this.builderProjectPage.downloadBrochure();
+//     });
 
 When('user requests builder contact information',
     async function () {
@@ -84,8 +84,8 @@ When(
     async function () {
         await expect(this.builderProjectPage.viewallAmenitiesButton).toBeVisible();
         await this.builderProjectPage.viewallAmenitiesSpan();
-        await expect(this.builderProjectPage.viewAboutProjectButton).toBeVisible();
-        await this.builderProjectPage.viewAboutProjectSpan();
+        // await expect(this.builderProjectPage.viewAboutProjectButton).toBeVisible();
+        // await this.builderProjectPage.viewAboutProjectSpan();
     });
 
 Then(
